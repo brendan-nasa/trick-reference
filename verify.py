@@ -28,17 +28,16 @@ def client_names(path):
 def observe(root: Path):
     """Build from this checkout only. Never fall back to a different trick-CP."""
     if not (root / "bin/trick-ICG").is_file():
-        raise SystemExit(
-            "Build Trick first: run ./configure and make no_dp at the root"
-        )
+        raise SystemExit("Build Trick first: run ./configure and make no_dp in trick/")
+    probe = Path(__file__).resolve().parent / "probe"
     env = dict(
         os.environ, TRICK_HOME=str(root), PATH=f"{root}/bin:{os.environ['PATH']}"
     )
     with TemporaryDirectory(prefix="SIM_reference_") as directory:
         sim = Path(directory)
-        shutil.copy(root / "reference/probe/S_define", sim)
+        shutil.copy(probe / "S_define", sim)
         (sim / "RUN_probe").mkdir()
-        shutil.copy(root / "reference/probe/input.py", sim / "RUN_probe")
+        shutil.copy(probe / "input.py", sim / "RUN_probe")
         try:
             subprocess.run([root / "bin/trick-CP"], cwd=sim, env=env, check=True)
         except subprocess.CalledProcessError:
@@ -64,7 +63,7 @@ def observe(root: Path):
         hdf5 = "DRHDF5" in observed["trick"]
         resumed = sim / "RUN_resumed"
         resumed.mkdir()
-        shutil.copy(root / "reference/probe/restart.py", sim)
+        shutil.copy(probe / "restart.py", sim)
         final = run("restart.py")
         # Read both after restart to check the original logs were preserved.
         observed["logs"] = check_logs(sim / "RUN_probe", hdf5=hdf5)

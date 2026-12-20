@@ -50,7 +50,7 @@ function sourceLink(link) {
 
 function setSourceTarget(link) {
 	link.href =
-		(appearance.localSources ? "../../" : sourceBase) + link.dataset.source;
+		(appearance.localSources ? "../trick/" : sourceBase) + link.dataset.source;
 	link.title = appearance.localSources
 		? "Open in the local checkout"
 		: "Open on GitHub";

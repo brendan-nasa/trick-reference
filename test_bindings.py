@@ -4,7 +4,7 @@ from pathlib import Path
 
 from bindings import _instance_aliases, _python, inventory
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent / "trick"
 
 
 class BindingsTest(unittest.TestCase):

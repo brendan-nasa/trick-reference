@@ -450,7 +450,7 @@ async function run() {
 	check(
 		source
 			.getAttribute("href")
-			.startsWith("../../include/trick/DataRecordGroup.hh#L"),
+			.startsWith("../trick/include/trick/DataRecordGroup.hh#L"),
 		"Local source mode uses paths relative to the built reference",
 	);
 	local.click();
@@ -569,7 +569,7 @@ async function run() {
 	check(
 		remote.startsWith("https://github.com/") &&
 			inventorySource.getAttribute("href") ===
-				"../../" + inventorySource.dataset.source,
+				"../trick/" + inventorySource.dataset.source,
 		"Local sources also applies to expanded Inventory declarations",
 	);
 	local.click();

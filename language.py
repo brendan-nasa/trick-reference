@@ -42,7 +42,9 @@ def _jobs(root: Path, manual: str, parser: str) -> Iterator[Record]:
     )
     # SD_1 puts dynamic_event after post_integration. Use the reviewed loop
     # descriptions for the inventory as well as the integration job pages.
-    reviewed = json.loads((root / "reference/integration/jobs.json").read_text("utf-8"))
+    reviewed = json.loads(
+        (Path(__file__).parent / "integration/jobs.json").read_text("utf-8")
+    )
     descriptions.update({name: doc["summary"] for name, doc in reviewed.items()})
 
     def job(name: str, source: str, line: int) -> Record:

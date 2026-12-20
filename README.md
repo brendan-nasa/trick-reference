@@ -11,7 +11,7 @@ or build files. Availability depends on your simulation’s build.
 
 ## Generate
 
-Use a Git checkout, Python 3.11 or later, SWIG 4, and LLVM with Clang,
+Use Git, Make, Python 3.11 or later, SWIG 4, and LLVM with Clang,
 libclang, and matching `clang.cindex` Python bindings. Put `swig` on `PATH`.
 Set `LLVM_HOME` to an installation prefix to select an LLVM version. Otherwise,
 the generator looks for `llvm-config` and then the highest `llvm-config-N`
@@ -39,12 +39,18 @@ From the repository root, create a virtual environment, install the generator’
 Python dependencies, and build the reference:
 
 ```sh
-cd reference
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
-python generate.py
+make generate
 ```
+
+On the first run, `make generate` downloads a shallow checkout of
+[NASA Trick 25.2.0](https://github.com/nasa/trick/tree/25.2.0) into `trick/`.
+Run `make setup` to download it ahead of time. Subsequent runs work offline.
+Make checks `HEAD` against `TRICK_REV` in `Makefile` and stops if it differs.
+It never resets an existing checkout. To change releases, update `TRICK_TAG`
+and `TRICK_REV`, move `trick/` aside, and run `make setup` again.
 
 Use `python -m pip install '.[dev]'` instead to include the Python development tools.
 Both commands read `pyproject.toml`. Run the generator from the checkout:
@@ -108,16 +114,13 @@ Try `software frame`, `trick_sys.sched.set_software_frame`, `##include`,
 The generator also writes `build/catalog.json` (version, revision, page metadata,
 entries, and coverage) and `build/coverage.json` (counts and Clang errors).
 Use `-o DIR` or `--output DIR` to write all three files to another directory.
-Generated files are ignored. An exact Git tag on `HEAD` takes precedence
-(first in refname order). Otherwise, if the committed Trick source matches
-the tip of `master`, the label shows `master` and its short hash, for example
-`master (b9b0585)`. The comparison ignores `reference/` and `.github/workflows/`
-and uses `origin/master` if there is no local `master`. Other builds show
-only the short hash of `HEAD`. Git uses seven characters unless it needs
-more to identify the commit uniquely. Source links use the full revision
-on GitHub and do not reflect uncommitted edits.
+The version label comes from `trick/`, not the reference repository.
+It shows the first exact Git tag in refname order and the short commit ID,
+for example `25.2.0 (bde5a26)`. Without a tag, the label shows `master` if
+`HEAD` is the tip of `master` or `origin/master`, or just the short commit ID
+otherwise. GitHub links use the full commit ID and don’t reflect local edits.
 
-To open files offline, keep the HTML in `reference/build/`. Click **Aa** and
+To open files offline, keep the HTML in `build/`. Click **Aa** and
 select “Open sources in the local checkout.” GitHub links open at the cited
 lines. Your browser may open a local file at the beginning or download it
 instead. **Copy path** copies `file:line` for your editor, even when the
@@ -161,7 +164,7 @@ or font service is needed to use the bundled fonts.
 
 ## Development and tests
 
-From `reference/`, activate the environment you created above and install the
+From the repository root, activate the environment you created above and install the
 development dependencies:
 
 ```sh
@@ -184,11 +187,12 @@ environment and never install tools. No JavaScript package manager is needed.
 
 | Target | Action |
 | --- | --- |
+| `make setup` | Fetch the pinned Trick source if absent and check the commit ID. |
 | `make check` | Run lint, formatting checks, type checks, and tests without rewriting sources. |
 | `make lint` | Check Python with Ruff, Jinja templates with djLint, and JavaScript and CSS with Biome. |
 | `make format` | Format Python with Ruff, JavaScript and CSS with Biome, and Jinja templates with djLint. |
 | `make format-check` | Check the same files without rewriting them. |
-| `make typecheck` | Run `ty check` and `ty check --python-version 3.7 probe`. |
+| `make typecheck` | Check the generator and the Python 3.7 probe scripts separately. |
 | `make test` | Run `python -m unittest -v`, including checks on a freshly rendered site. |
 | `make generate` | Write the reference to `build/`. |
 | `make verify` | Generate the reference and verify it against a built Trick checkout. |
@@ -202,11 +206,10 @@ The HTML5 test uses `html5lib` to check for parse errors with scripting
 enabled and disabled. It skips if you installed only the generator dependencies.
 Install Node.js to check the assembled scripts and run the search tests.
 
-For pull requests that change `reference/` or the style workflow, CI runs
-`make -C reference -k lint format-check typecheck` from the repository root.
-It also runs these checks on pushes to `master` and manual CI runs. CI
-verifies the standalone Biome download against the SHA-256 digest pinned in
-`_style.yml`. When upgrading Biome, update the download URL and digest there,
+On pull requests, pushes to `main`, and manual runs, CI runs
+`make -k lint format-check typecheck` on Linux. CI verifies the standalone
+Biome download against the SHA-256 digest in `.github/workflows/ci.yml`.
+When upgrading Biome, update the download URL and digest there,
 the schema in `biome.jsonc`, and the release link above.
 
 `pyproject.toml` pins the Python development tools. Ruff and ty target
@@ -217,9 +220,7 @@ same version. The only imports ty allows to be missing are `clang` in
 those modules at runtime.
 
 macOS CI requires `html5lib` and Node.js for `make test`, then runs
-`generate.py --verify` against the built checkout. When you cite a new manual
-under `docs/` or use it as a source, add its path to the shared trigger list
-in `.github/workflows/ci.yml` so that edits to the manual alone run CI.
+`make verify` against the pinned Trick build with HDF5 enabled.
 
 Tests compile native examples with warnings enabled and the checkout’s
 `TRICK_VER`. Set `CC` and `CXX` to override the compilers. Otherwise the tests use
@@ -229,7 +230,7 @@ compiler is missing, the tests look for Clang in the directory reported by
 for the script and search tests. The site itself has no Node.js dependency.
 
 To check navigation, focus, and narrow layouts in a browser, generate the site,
-then run `python3 -m http.server --bind 127.0.0.1 --directory reference 8764`
+then run `python3 -m http.server --bind 127.0.0.1 8764`
 from the repository root. Open `http://127.0.0.1:8764/test_browser.html`.
 Only this test needs a server so its iframe can access the generated page.
 
@@ -239,9 +240,9 @@ The optional `--verify` pass requires a built checkout, not an unrelated
 installation on `PATH`. From the root, with the generator dependencies available:
 
 ```sh
-./configure
-make no_dp
-python3 reference/generate.py --verify
+make setup
+(cd trick && ./configure && make no_dp)
+make verify
 ```
 
 The `--verify` pass builds `probe/S_define` with this checkout’s `bin/trick-CP`

@@ -1003,10 +1003,6 @@ class ReferenceTest(unittest.TestCase):
             master = commit("include/trick/Executive.hh")
             expected = master, f"master ({master[:7]})"
             self.assertEqual(git_version(root), expected)
-            git("switch", "-qc", "feature")
-            commit("reference/generate.py")
-            commit(".github/workflows/reference.yml")
-            self.assertEqual(git_version(root), expected)
             git("switch", "-q", "--detach")
             self.assertEqual(git_version(root), expected)
             revision = commit("include/trick/SimObject.hh")

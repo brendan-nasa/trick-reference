@@ -13,10 +13,10 @@
     "sources": {
       "Session lookup": "trick_source/sim_services/VariableServer/var_server_ext.cpp#L18-L20",
       "List insertion": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L20-L37",
-      "Variable lookup": "trick_source/sim_services/VariableServer/VariableReference.cpp#L95-L189",
+      "Variable lookup": "trick_source/sim_services/VariableServer/VariableReference.cpp#L91-L182",
       "Sample time": "trick_source/sim_services/VariableServer/VariableServerSession_copy_sim_data.cpp#L16-L35",
       "First match": "trick_source/sim_services/VariableServer/VariableServerSession.cpp#L168-L177",
-      "ASCII fields": "trick_source/sim_services/VariableServer/VariableReference.cpp#L650-L676"
+      "ASCII fields": "trick_source/sim_services/VariableServer/VariableReference.cpp#L603-L629"
     },
     "example_context": "Python · client command",
     "example": "trick.var_add(\"time\")\ntrick.var_add(\"motion.position\", \"cm\")\ntrick.var_add(\"motion.velocity\", \"xx\")"
@@ -51,9 +51,9 @@
     "sources": {
       "Session request": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L90-L99",
       "First match": "trick_source/sim_services/VariableServer/VariableServerSession.cpp#L168-L177",
-      "Unit selection": "trick_source/sim_services/VariableServer/VariableReference.cpp#L225-L300",
-      "ASCII conversion": "trick_source/sim_services/VariableServer/VariableReference.cpp#L624-L676",
-      "Binary values": "trick_source/sim_services/VariableServer/VariableReference.cpp#L803-L844"
+      "Unit selection": "trick_source/sim_services/VariableServer/VariableReference.cpp#L218-L293",
+      "ASCII conversion": "trick_source/sim_services/VariableServer/VariableReference.cpp#L577-L629",
+      "Binary values": "trick_source/sim_services/VariableServer/VariableReference.cpp#L756-L797"
     },
     "example_context": "Python · client command",
     "example": "trick.var_add(\"motion.position\")\ntrick.var_units(\"motion.position\", \"cm\")"
@@ -281,7 +281,7 @@
       "Format selection": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L251-L254",
       "Default format": "trick_source/sim_services/VariableServer/VariableServerSession.cpp#L37-L39",
       "Text samples": "trick_source/sim_services/VariableServer/VariableServerSession_write_data.cpp#L130-L198",
-      "Field formatting": "trick_source/sim_services/VariableServer/VariableReference.cpp#L650-L676",
+      "Field formatting": "trick_source/sim_services/VariableServer/VariableReference.cpp#L603-L629",
       "Message types": "include/trick/variable_server_message_types.h#L9-L20"
     },
     "example_context": "Python · client command",
@@ -299,7 +299,7 @@
     "sources": {
       "Format flags": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L251-L265",
       "Binary messages": "trick_source/sim_services/VariableServer/VariableServerSession_write_data.cpp#L18-L128",
-      "Binary values": "trick_source/sim_services/VariableServer/VariableReference.cpp#L803-L844",
+      "Binary values": "trick_source/sim_services/VariableServer/VariableReference.cpp#L756-L797",
       "Message types": "include/trick/variable_server_message_types.h#L9-L20"
     },
     "example_context": "Python · client command",
@@ -337,7 +337,7 @@
       "Session flag": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L241-L244",
       "Copy routine": "trick_source/sim_services/VariableServer/VariableServerSession_copy_sim_data.cpp#L12-L35",
       "Default argument": "include/trick/VariableReference.hh#L41",
-      "Pointer handling": "trick_source/sim_services/VariableServer/VariableReference.cpp#L317-L331"
+      "Pointer handling": "trick_source/sim_services/VariableServer/VariableReference.cpp#L310-L324"
     },
     "example_context": "Python · client command",
     "example": "trick.var_validate_address(1)"
@@ -508,7 +508,7 @@
     "sources": {
       "Session setting": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L339-L342",
       "Sample header and entries": "trick_source/sim_services/VariableServer/VariableServerSession_write_data.cpp#L83-L114",
-      "Value handling": "trick_source/sim_services/VariableServer/VariableReference.cpp#L752-L844",
+      "Value handling": "trick_source/sim_services/VariableServer/VariableReference.cpp#L705-L797",
       "Lookup replies": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L101-L212",
       "List size reply": "trick_source/sim_services/VariableServer/VariableServerSession_commands.cpp#L353-L387"
     },

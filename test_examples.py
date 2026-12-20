@@ -15,7 +15,7 @@ from unittest.mock import patch
 import native
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE / "trick"
 COMPILERS = {
     "C": ("CC", "clang", "cc", "c11"),
     "C++": ("CXX", "clang++", "c++", "c++17"),
@@ -144,7 +144,7 @@ def example_sources(root=HERE):
     # Read authored pages directly, including wrappers omitted by add_pages.
     yield root / "pages.json"
     for service in sorted(root.iterdir()):
-        if service.name != "build" and service.is_dir():
+        if service.name not in {"build", "trick"} and service.is_dir():
             yield from sorted(service.glob("*.json"))
 
 
@@ -179,6 +179,8 @@ class NativeExamplesTest(unittest.TestCase):
             (root / "service/methods.json").touch()
             (root / "build").mkdir()
             (root / "build/catalog.json").touch()
+            (root / "trick").mkdir()
+            (root / "trick/CMakePresets.json").touch()
             self.assertEqual(
                 list(example_sources(root)),
                 [root / "pages.json", root / "service/methods.json"],

@@ -7,7 +7,7 @@ import executive
 import integration
 from language import S_DEFINE, _directives, inventory
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent / "trick"
 
 
 class LanguageInventory(unittest.TestCase):

@@ -159,7 +159,7 @@ int only_c(void);
             self.assertFalse(any(n.split("::")[-1] == name for n in by_name))
 
     def test_trick_headers(self):
-        root = Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parent / "trick"
         rows = list(inventory(root))
         self.assertNotIn(str(root), repr(rows))
         for row in rows:

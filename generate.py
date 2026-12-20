@@ -25,7 +25,7 @@ import verify
 from records import Record
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE / "trick"
 MODULES = (executive, memory, integration, recording, checkpoint, variable_server)
 SERVICES = tuple(module.SERVICE for module in MODULES)
 
@@ -67,27 +67,14 @@ def git_version(root: Path) -> tuple[str, str]:
     tags = git("tag", "--points-at", revision, "--sort=refname").splitlines()
     label = tags[0] if tags else None
     if not label:
-        # The generator can live on a separate branch from the Trick source
-        # it documents. Compare trees, not just the checked-out branch name.
         tips = git(
             "for-each-ref",
             "--format=%(objectname)",
             "refs/heads/master",
             "refs/remotes/origin/master",
         ).splitlines()
-        if tips:
-            master = tips[0]  # Local master sorts before origin/master.
-            if revision == master or not git(
-                "diff",
-                "--name-only",
-                master,
-                revision,
-                "--",
-                ".",
-                ":(exclude)reference/",
-                ":(exclude).github/workflows/",
-            ):
-                revision, label = master, "master"
+        if revision in tips:
+            label = "master"
     short = git("rev-parse", "--short=7", revision)
     return revision, f"{label} ({short})" if label else short
 
@@ -546,7 +533,7 @@ def main() -> None:
         "--output",
         type=Path,
         default=HERE / "build",
-        help="output directory (default: reference/build)",
+        help="output directory (default: build)",
     )
     args = parser.parse_args()
     entries, pages, report = build_catalog(strict=args.verify)
