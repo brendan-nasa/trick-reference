@@ -73,3 +73,30 @@ jobs:
               if key.endswith('runtime') and (missing := set(result['missing']) - optional):
                   raise SystemExit(f'{key}: missing Python bindings: {sorted(missing)}')
           PY
+      - name: Stage the verified HTML for Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          cp build/index.html "$RUNNER_TEMP/site/"
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: [style, test]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
