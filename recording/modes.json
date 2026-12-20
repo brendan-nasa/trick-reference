@@ -1,0 +1,15 @@
+{
+  "DR_Always": "Default frequency. The group records every enabled sample, even if values are unchanged. By default, sampling starts at simulation time 0 and repeats every 0.1 s.",
+  "DR_Changes": "The group records the first enabled sample after initialization or restart. On later calls, the group records all columns only if at least one byte of a value watched with add_change_variable has changed. Without watches, the group records only the first sample.",
+  "DR_Changes_Step": "The group uses the same triggers as DR_Changes but records two rows at the current time: the last recorded values followed by the new values. The first pair starts with zeros for the previous values, including after restart.",
+  "DR_Buffer": "Default buffering. A background writer handles pending rows at frame boundaries. If the writer is busy, the rows may wait until a later frame. The sampling thread can write early when space runs low. At shutdown, the group requests a final write.",
+  "DR_No_Buffer": "The group's thread writes pending samples synchronously at the end of each frame, not at each sample. The group also requests a write when the buffer is nearly full and at shutdown.",
+  "DR_Ring_Buffer": "The group keeps the most recent max_num rows (100,000 by default) and overwrites older rows. Neither the end of a frame nor a full buffer triggers a write. The group writes retained rows at orderly shutdown or on a forced write.",
+  "DR_Thread_Buffer": "Compatibility alias for DR_Buffer.",
+  "DR_Not_Specified": "Default argument to add_data_record_group. The dispatcher keeps the group's current buffering mode, initially DR_Buffer. The constant does not define a separate write policy.",
+  "DR_Type_None": "Default for DataRecordGroup. Trick installs the standard jobs, including restart at phase 60001. Recording remains enabled.",
+  "DR_Type_Ascii": "Default for a named DRAscii group. Trick installs the standard jobs.",
+  "DR_Type_Binary": "Default for a named DRBinary group. Trick installs the standard jobs.",
+  "DR_Type_HDF5": "Default for a named DRHDF5 group. Trick installs the standard jobs.",
+  "DR_Type_FrameLogDataRecord": "FrameDataRecordGroup omits the restart job at phase 60001. FrameLog schedules samples at the end of each frame and restarts the groups itself."
+}

@@ -1,0 +1,48 @@
+{
+  "Startup": {
+    "default_data": "Set model defaults before the input file runs. The input file can override these values.",
+    "input_processor": "The Executive processes input after applying defaults and before running initialization jobs.",
+    "initialization": "Initialize model state after the input processor applies the run configuration."
+  },
+  "Run loop": {
+    "top_of_frame": "The Executive runs these jobs at the start of each software frame, before the scheduled loop.",
+    "system_thread_sync": "In the multithreaded loop, the Executive synchronizes child threads before processing runtime input.",
+    "input_processor_run": "The Executive processes input events due at the current tic before running scheduled jobs on the main thread.",
+    "end_of_frame": "The Executive runs these jobs at a software frame boundary after the scheduled loop."
+  },
+  "Scheduled": {
+    "automatic": "The job runs before regular cyclic jobs and sets its own next call time.",
+    "random": "Update random inputs before environment and sensor jobs.",
+    "environment": "Update time-dependent boundary conditions for the model.",
+    "sensor": "Produce measurements from the simulated environment and dynamics.",
+    "sensor_emitter": "Send a signal from the emitting component of a sensor.",
+    "sensor_reflector": "Process the reflection between sensor emission and reception.",
+    "sensor_receiver": "Receive the simulated signal for a multicomponent sensor.",
+    "scheduled": "Run periodic model logic, such as flight software, after sensing and before actuation.",
+    "effector": "Convert a control command into an actuator or force-generator input.",
+    "effector_emitter": "Model the action side of an action–reaction effector pair.",
+    "effector_receiver": "Model the reaction side of an action–reaction effector pair.",
+    "automatic_last": "The job runs after effectors and before logging. It sets its own next call time.",
+    "logging": "Record or display model data after the normal cyclic jobs.",
+    "data_record": "Trick records data as part of the scheduled queue.",
+    "system_checkpoint": "Trick processes scheduled checkpoints before the simulation clock advances.",
+    "system_advance_sim_time": "The Executive advances the simulation clock to the next scheduled time or frame boundary.",
+    "system_moding": "The Executive processes requests to change modes after the clock advances.",
+    "integ_loop": "Trick runs the generated integration loop. Declare the loop in S_define instead of scheduling individual derivative calls here."
+  },
+  "Freeze": {
+    "freeze_init": "The Executive runs these jobs once on entry to Freeze mode, before the freeze clock advances.",
+    "freeze_scheduled": "These jobs run periodically on the freeze clock while simulation time stays fixed.",
+    "freeze_automatic": "The job sets its own next call time on the freeze clock.",
+    "freeze": "The Executive runs these jobs at the end of each freeze frame, after all scheduled jobs due in that frame.",
+    "unfreeze": "The Executive runs these jobs once when the simulation resumes from Freeze mode."
+  },
+  "Special jobs": {
+    "instrumentation": "Run a hook before or after other jobs without giving it a schedule of its own.",
+    "malfunction": "Make a model job available as an event condition or action without scheduling it periodically."
+  },
+  "Clock changes and shutdown": {
+    "exec_time_tic_changed": "Respond to a change in the number of tics per second after the Executive rescales job timing.",
+    "shutdown": "Release resources and report final results during normal shutdown."
+  }
+}
